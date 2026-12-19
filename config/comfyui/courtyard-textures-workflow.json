@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "world_id": "rain-fabric-courtyard-v0",
+  "purpose": "Generate seamless Quest-friendly 1024px base textures (wet linen fabric, weathered cedar engawa, mossy courtyard stone) via local ComfyUI API (http://127.0.0.1:8188/prompt).",
+  "requires_checkpoint_in": "M:\\ComfyUI\\models\\checkpoints\\",
+  "target_output_dir": ".artifacts/courtyard/comfyui-textures",
+  "presets": [
+    {
+      "id": "wet-linen-noren",
+      "filename_prefix": "courtyard_wet_linen",
+      "width": 1024,
+      "height": 1024,
+      "seed": 202611201,
+      "positive": "seamless tileable texture, woven natural indigo-grey Japanese linen noren fabric, subtle damp weave variation, soft overcast diffuse lighting, flat albedo map, no shadows, clean game texture",
+      "negative": "text, watermark, folds, strong directional shadow, perspective, blurry"
+    },
+    {
+      "id": "engawa-cedar-wood",
+      "filename_prefix": "courtyard_engawa_cedar",
+      "width": 1024,
+      "height": 1024,
+      "seed": 202611202,
+      "positive": "seamless tileable texture, aged Japanese cedar engawa wooden floorboards, warm muted brown grain slightly darkened by rain mist, flat albedo map, top-down orthographic, clean game texture",
+      "negative": "text, watermark, perspective, harsh specular, nails, modern paint"
+    },
+    {
+      "id": "mossy-courtyard-stone",
+      "filename_prefix": "courtyard_moss_stone",
+      "width": 1024,
+      "height": 1024,
+      "seed": 202611203,
+      "positive": "seamless tileable texture, dark wet basalt stepping stones with fine green moss in crevices, overcast rain garden, flat top-down orthographic albedo map, clean game texture",
+      "negative": "text, watermark, perspective, bright sunlight, harsh shadow"
+    }
+  ]
+}
