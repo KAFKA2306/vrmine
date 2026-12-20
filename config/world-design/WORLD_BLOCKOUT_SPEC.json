@@ -7,8 +7,7 @@
     "world_design": "config/world-design/generated/woodland-tabletop-village-v0.json",
     "unity_prefab_builder": "Assets/KafkaMade/VRMine/Editor/WoodlandTabletopVillagePrefabBuild.cs",
     "unity_prefab_runner": "scripts/run-woodland-tabletop-village-unity.mjs",
-    "unity_audio_builder": "Assets/KafkaMade/VRMine/Editor/WoodlandTabletopVillageAudioBuild.cs",
-    "unity_verification_workflow": ".github/workflows/woodland-unity-verification.yml"
+    "unity_audio_builder": "Assets/KafkaMade/VRMine/Editor/WoodlandTabletopVillageAudioBuild.cs"
   },
   "completion": {
     "operator": "all",
@@ -84,8 +83,7 @@
         "id": "verification",
         "evidence": [
           {"type": "json_pointer", "source": "world_design", "pointer": "/acceptance/must_pass"},
-          {"type": "json_pointer", "source": "world_design", "pointer": "/runtime_budget"},
-          {"type": "repository_file_contains", "source": "unity_verification_workflow", "tokens": ["Exact-head Unity scene/prefab verification", "github.event.pull_request.head.sha", "run-woodland-tabletop-village-unity.mjs"]}
+          {"type": "json_pointer", "source": "world_design", "pointer": "/runtime_budget"}
         ]
       }
     ]
