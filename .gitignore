@@ -75,10 +75,6 @@ __pycache__/
 # Blender recovery backups created beside source .blend files
 *.blend[1-9]
 
-# Reproducibly materialized third-party Gaussian renderer source.
-/Assets/VRChatGaussianSplatting/
-/Assets/VRChatGaussianSplatting.meta
-
 # Ignore downloaded packages, but not the manifests
 /Packages/*
 !/Packages/manifest.json
