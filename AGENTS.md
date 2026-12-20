@@ -26,6 +26,7 @@ current GitHub `main` is the integration base. Machine-readable owners define po
 - Public Pagesはproduct surfaceとし、engineering status dashboardにしない。内部進捗、CI/release gate、Issue/PR識別子、repository構造、machine-readable stateは、ユーザー操作や安全に直接必要な場合を除き公開説明文へ重複させない。
 - silent fallbackや根拠のないdefaultで失敗を隠さない。
 - Unityのserialized referenceとtracked `.meta` を意図せず変更しない。
+- ブランチは `main` 一本で直接進める。既存ファイル、ユーザーのアセット（テクスチャ・`.meta`・シーン・serialized参照）、検証証跡（`.vrmine-verify/`・`.artifacts/`）、lock、cache、`.tools/`、`Library/` は対象一覧と理由の承認を得てから削除する。
 
 ## Knowledge selection
 

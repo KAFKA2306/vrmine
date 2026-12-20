@@ -39,4 +39,4 @@ repository全体の高速な再現可能チェックは次で実行します。
 task check
 ```
 
-変更面ごとの最小commandと検証条件は `Taskfile.yml` と `config/quality-gates.json` を正本とし、このREADMEには重複して列挙しません。
+証跡付きのローカル検証は `vrmine.cmd verify`（`--full` / `--clean`）を使用します。変更面ごとの最小commandと検証条件は `Taskfile.yml` と `config/quality-gates.json` を正本とし、このREADMEには重複して列挙しません。
