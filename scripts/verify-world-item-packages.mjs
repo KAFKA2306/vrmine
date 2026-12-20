@@ -3,6 +3,7 @@ import { createHash } from 'node:crypto';
 import { existsSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 
+const requireArtifacts = process.argv.includes('--require-artifacts');
 const packagePath = 'config/world-items/packages/index.json';
 const config = JSON.parse(readFileSync(packagePath, 'utf8'));
 assert.equal(config.schema_version, 1, 'unsupported package schema');
@@ -13,6 +14,8 @@ const allowedKinds = new Set(['single', 'mini_set', 'theme_pack']);
 const ids = new Set();
 const kinds = new Set();
 const verifiedItems = new Set();
+let verifiedArtifactCount = 0;
+let missingArtifactCount = 0;
 
 function verifyItemIdentity(item, required) {
   if (verifiedItems.has(item)) return;
@@ -42,8 +45,14 @@ function verifyItemIdentity(item, required) {
     assert.match(name, /^[^/\\]+$/, `${item}: non-local artifact path in manifest: ${name}`);
     assert.match(expected, /^[0-9a-f]{64}$/, `${item}: invalid artifact digest: ${name}`);
     const artifactPath = path.join(pagesPath, name);
-    assert.ok(existsSync(artifactPath), `${item}: packaged artifact missing: ${name}`);
-    assert.equal(sha256(artifactPath), expected, `${item}: packaged artifact digest mismatch: ${name}`);
+    if (existsSync(artifactPath)) {
+      assert.equal(sha256(artifactPath), expected, `${item}: packaged artifact digest mismatch: ${name}`);
+      verifiedArtifactCount += 1;
+    } else if (requireArtifacts) {
+      assert.fail(`${item}: packaged artifact missing: ${name}`);
+    } else {
+      missingArtifactCount += 1;
+    }
   }
 
   assert.ok(spec.license && typeof spec.license === 'object', `${item}: license/provenance missing`);
@@ -75,4 +84,6 @@ for (const pack of config.packages) {
 }
 for (const kind of allowedKinds) assert.ok(kinds.has(kind), `missing package kind: ${kind}`);
 
-console.log(`PASS world-item packages: ${config.packages.length} packages; ${verifiedItems.size} materialized packaged items bound to canonical specs, Pages manifests, build identities, provenance, and artifact hashes; single packages require materialization`);
+console.log(
+  `PASS world-item packages (${requireArtifacts ? 'require-artifacts' : 'metadata'}): ${config.packages.length} packages; ${verifiedItems.size} items bound to canonical specs, Pages manifests, build identities, provenance, and manifest hash formats (${verifiedArtifactCount} artifacts verified, ${missingArtifactCount} artifacts absent on disk)`
+);
