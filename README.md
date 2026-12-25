@@ -3,40 +3,38 @@ https://kafka2306.github.io/vrmine/io/
 
 # VRMine
 
-VRChat向けワールド素材、ワールド設計、関連インタラクティブコンテンツを、仕様・生成・検証・配布まで一つのrepositoryで扱います。
-
-- Public site: https://kafka2306.github.io/vrmine/
-- 3D item catalog: https://kafka2306.github.io/vrmine/io/
-
-## VRMine World Create
-
-企画・設計・素材生成・Unity実装・検証までを、ひとつの再現可能なVRChatワールド制作パイプラインとして扱います。
+VRChat向けの公開ワールドと、その3Dアイテムを作り、確かめるためのrepositoryです。
 
 <p align="center">
   <img src="pages/images/world-create/overview.webp" alt="VRMine World Create - VRChatワールド制作を工場化する" />
 </p>
 
-| 設計を具体化 | Unity実装までつなぐ | 完成条件で検証 |
+## 見る
+
+- 公開サイト: https://kafka2306.github.io/vrmine/
+- 3Dアイテムカタログ: https://kafka2306.github.io/vrmine/io/
+
+## この場面でこれを使う
+
+リポジトリのルートから実行します。コマンドは `Taskfile.yml` に定義されたものだけです。
+
+| したいこと | 開く場所・打つコマンド | 出る成果 |
 | --- | --- | --- |
-| <img src="pages/images/world-create/spec.webp" alt="思いつきを設計図にする" /> | <img src="pages/images/world-create/unity.webp" alt="Unity実装まで途中で止まらない" /> | <img src="pages/images/world-create/quality.webp" alt="完成条件でワールドを検証する" /> |
+| 3Dアイテムの仕様を変えて作り直す | `config/world-items/<id>.json` を編集 → `blender -b --python scripts/world_item_factory.py -- config/world-items/<id>.json` | `pages/io/items/<id>/` の GLB・FBX・Blend・サムネイル |
+| 木の村の7モジュールを作り直す | `task woodland:modules` | Blenderで生成・検証された7アイテム |
+| 旗艦「雨と布の中庭」の仕様を検証する | `task courtyard:contracts` | 予算・禁止事項・基準値の検証結果 |
+| 旗艦をUnityで作り直す（Unity 2022.3.22f1） | `task courtyard:build-u2` | シーン生成と検証ログ |
+| 3Dアイテムの数値を集計する | `task analytics:build` | `.artifacts/analytics/vrmine.duckdb` と dbt docs |
+| 変更が全体を壊していないか確かめる | `task check` | 高速な全体チェックの結果 |
+| 公開ページを確かめる | `task pages:test` | 公開ページの検証結果 |
+| 証跡を残して全体検証する | `vrmine.cmd verify`（`--full` / `--clean` を付ける） | `.vrmine-verify/` の証跡 |
 
-アイデアを「それっぽい画像」で終わらせず、`WORLD_BLOCKOUT_SPEC`、必要アセット、Unity上の配置・調整、VRChat向けの完成条件へ順に落とし込みます。
+## 詳細と正本
 
-## Start here
-
-- ミッションと主成果物: [`MISSION.md`](MISSION.md)
-- 開発・agentルールとcanonical path: [`AGENTS.md`](AGENTS.md)
-- 実行可能なcommand: [`Taskfile.yml`](Taskfile.yml)
-- merge / release gate: [`config/quality-gates.json`](config/quality-gates.json)
-- 3D item仕様: [`config/world-items/`](config/world-items/)
-- World Design仕様・生成spec: [`config/world-design/`](config/world-design/)
-
-## Verification
-
-repository全体の高速な再現可能チェックは次で実行します。
-
-```bash
-task check
-```
-
-証跡付きのローカル検証は `vrmine.cmd verify`（`--full` / `--clean`）を使用します。変更面ごとの最小commandと検証条件は `Taskfile.yml` と `config/quality-gates.json` を正本とし、このREADMEには重複して列挙しません。
+- 目的と成功条件: [MISSION.md](MISSION.md)
+- 作業規約とcanonical path: [AGENTS.md](AGENTS.md)
+- 実行コマンド: [Taskfile.yml](Taskfile.yml)
+- 公開条件のゲート: [config/quality-gates.json](config/quality-gates.json)
+- 3Dアイテム仕様: [config/world-items/](config/world-items/)
+- ワールド設計仕様: [config/world-design/](config/world-design/)
+- 集計モデル（dbt-duckdb、staging → intermediate → marts）: [analytics/](analytics/)
