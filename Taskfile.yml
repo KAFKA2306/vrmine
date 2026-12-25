@@ -54,6 +54,16 @@ tasks:
     cmds:
       - node scripts/verify-courtyard-contracts.mjs
 
+  courtyard:build-u2:
+    desc: Build and verify the flagship Rain Fabric Courtyard scene in exact Unity 2022.3.22f1 (batch)
+    cmds:
+      - node scripts/run-courtyard-unity.mjs build
+
+  courtyard:verify-u2:
+    desc: Verify the flagship Rain Fabric Courtyard scene in exact Unity 2022.3.22f1 (batch)
+    cmds:
+      - node scripts/run-courtyard-unity.mjs verify
+
   analytics:build:
     desc: Run the dbt-duckdb analytics project over config/ and pages/io/ raw files, run its tests, and generate dbt docs
     dir: analytics
