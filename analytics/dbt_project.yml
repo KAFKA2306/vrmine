@@ -1,0 +1,19 @@
+name: vrmine_analytics
+version: "0.1.0"
+config-version: 2
+
+profile: vrmine
+
+model-paths: ["models"]
+target-path: "target"
+clean-targets: ["target", "dbt_packages"]
+
+models:
+  vrmine_analytics:
+    +materialized: view
+    staging:
+      +materialized: view
+    intermediate:
+      +materialized: view
+    marts:
+      +materialized: table

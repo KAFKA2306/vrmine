@@ -1,0 +1,88 @@
+version: 2
+
+models:
+  - name: stg_world_items__item_specs
+    description: "One row per 3D item spec in config/world-items/. Fields are extracted from raw JSON."
+    columns:
+      - name: item_id
+        description: "Item identifier, equal to the spec file name."
+        data_tests:
+          - unique
+          - not_null
+      - name: unity_status
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ["UNVERIFIED"]
+      - name: vrchat_status
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ["UNVERIFIED"]
+      - name: booth_status
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ["UNVERIFIED"]
+      - name: license_status
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ["DRAFT", "VERIFIED"]
+      - name: price_single
+        data_tests:
+          - not_null
+      - name: width_m
+        data_tests:
+          - not_null
+      - name: height_m
+        data_tests:
+          - not_null
+
+  - name: stg_world_items__packages
+    description: "One row per sales package in config/world-items/packages/index.json."
+    columns:
+      - name: package_id
+        data_tests:
+          - unique
+          - not_null
+      - name: package_kind
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ["single", "mini_set", "theme_pack"]
+
+  - name: stg_pages_io__item_manifests
+    description: "One row per item build manifest under pages/io/items/."
+    columns:
+      - name: item_id
+        data_tests:
+          - unique
+          - not_null
+      - name: spec_sha256
+        data_tests:
+          - not_null
+
+  - name: stg_pages_io__item_factory_metrics
+    description: "One row per item production metrics file under pages/io/items/<item_id>/."
+    columns:
+      - name: item_id
+        data_tests:
+          - unique
+          - not_null
+      - name: production_seconds
+        data_tests:
+          - not_null
+
+  - name: stg_world_design__source_records
+    description: "One row per public source record behind the World Design specs."
+    columns:
+      - name: record_id
+        data_tests:
+          - unique
+          - not_null
+      - name: source_type
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ["BOOTH", "VRChat"]

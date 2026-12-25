@@ -1,0 +1,8 @@
+vrmine:
+  target: dev
+  outputs:
+    dev:
+      type: duckdb
+      # Local, git-ignored warehouse. Run dbt from analytics/ (see Taskfile.yml `analytics:build`).
+      path: "../.artifacts/analytics/vrmine.duckdb"
+      threads: 4

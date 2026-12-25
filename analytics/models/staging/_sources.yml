@@ -1,0 +1,38 @@
+version: 2
+
+# Raw tabular inputs are read in place from the repository. They are never copied.
+# Paths are relative to analytics/, the dbt project directory.
+
+sources:
+  - name: world_items
+    description: "3D item specifications authored in config/world-items/ (one JSON object per item)."
+    tables:
+      - name: item_specs
+        description: "One object per item spec. Canonical input for item identity, dimensions, variants and status."
+        meta:
+          external_location: "../config/world-items/*.json"
+        columns:
+          - name: id
+            tests:
+              - unique
+              - not_null
+      - name: package_index
+        description: "Sales package composition (single, mini set, theme pack). Canonical input for package membership."
+        meta:
+          external_location: "../config/world-items/packages/index.json"
+
+  - name: world_design
+    description: "Public source records behind the World Design specs (config/world-design/)."
+    tables:
+      - name: source_records
+        description: "One JSON object with a records array. Each record is one public VRChat world or BOOTH product."
+        meta:
+          external_location: "../config/world-design/source-records.json"
+
+  - name: pages_io
+    description: "Build outputs of the 3D item catalog under pages/io/items/. factory-metrics.json is read directly in its staging model because its item id comes from the file path."
+    tables:
+      - name: item_manifests
+        description: "Per-item manifest written by the Blender factory. Records the spec hash and measured geometry."
+        meta:
+          external_location: "../pages/io/items/*/manifest.json"

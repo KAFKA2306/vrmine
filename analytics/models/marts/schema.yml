@@ -1,0 +1,65 @@
+version: 2
+
+models:
+  - name: world_items
+    description: "One row per 3D item. Use this table for item facts: spec, build manifest, production metrics, variant and package counts."
+    columns:
+      - name: item_id
+        description: "Item identifier."
+        data_tests:
+          - unique
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_pages_io__item_manifests')
+                field: item_id
+      - name: spec_sha256
+        description: "SHA-256 of the spec file as recorded by the Blender factory build manifest."
+        data_tests:
+          - not_null
+      - name: production_seconds
+        data_tests:
+          - not_null
+      - name: price_single
+        description: "Single-item price hypothesis in JPY. Not a confirmed price."
+        data_tests:
+          - not_null
+
+  - name: world_item_variants
+    description: "One row per variant of one 3D item."
+    columns:
+      - name: item_id
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('world_items')
+                field: item_id
+      - name: variant_id
+        data_tests:
+          - not_null
+
+  - name: world_item_package_members
+    description: "One row per item inside one sales package."
+    columns:
+      - name: package_id
+        data_tests:
+          - not_null
+      - name: item_id
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('world_items')
+                field: item_id
+
+  - name: world_design_source_records
+    description: "One row per public source record (VRChat world or BOOTH product) behind the World Design specs."
+    columns:
+      - name: record_id
+        data_tests:
+          - unique
+          - not_null
+      - name: canonical_url
+        data_tests:
+          - not_null

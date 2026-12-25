@@ -54,6 +54,16 @@ tasks:
     cmds:
       - node scripts/verify-courtyard-contracts.mjs
 
+  analytics:build:
+    desc: Run the dbt-duckdb analytics project over config/ and pages/io/ raw files, run its tests, and generate dbt docs
+    dir: analytics
+    env:
+      UV_PROJECT_ENVIRONMENT: ../.tools/analytics-venv
+    cmds:
+      - mkdir -p ../.artifacts/analytics
+      - uv --cache-dir ../.uv-cache run --frozen dbt build --profiles-dir .
+      - uv --cache-dir ../.uv-cache run --frozen dbt docs generate --profiles-dir .
+
   woodland:modules:
     desc: Manufacture and verify the seven anchor modules for Woodland Tabletop Village with Blender 4.2
     cmds:
